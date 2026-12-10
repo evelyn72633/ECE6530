@@ -1,0 +1,342 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      -->
+<title>P11_report</title>
+<meta name="generator" content="MATLAB 25.2">
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.date" content="2026-12-10">
+<meta name="DC.source" content="P11_report.m">
+<style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; }
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+span.typesection { color:#A0522D }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style>
+</head>
+<body>
+<div class="content">
+<h2>Contents</h2>
+<div>
+<ul>
+<li>
+<a href="#1">Lab P-11: Frequency Response -- Hearing Test</a>
+</li>
+<li>
+<a href="#2">1. Equipment and conditions</a>
+</li>
+<li>
+<a href="#3">2. Method</a>
+</li>
+<li>
+<a href="#4">3. Load the data</a>
+</li>
+<li>
+<a href="#5">4. Threshold of hearing vs frequency</a>
+</li>
+<li>
+<a href="#6">5. Where does sensitivity drop significantly?</a>
+</li>
+<li>
+<a href="#7">6. Reliability</a>
+</li>
+<li>
+<a href="#8">7. Discussion</a>
+</li>
+<li>
+<a href="#9">8. Conclusions</a>
+</li>
+</ul>
+</div>
+<h2 id="1">Lab P-11: Frequency Response -- Hearing Test</h2>
+<p>ECE 5530 Digital Signal Processing | Project 5 (Group #5) Name: Yewon Kim Group members: Edward, Rachel, Sydney Date: 12.10.2026</p>
+<p>Task: test my hearing and present the result as threshold vs log(f). Files: hear_sinus.m (plays a tone, asks "heard it?"), run_hearing_test.m (the test), virtual_listener.m + make_sample_data.m (simulated data only).</p>
+<p>How to use: run res = run_hearing_test('real'); (saves hearing_results.mat), then Publish this file. Without hearing_results.mat the report uses SIMULATED sample data and labels the plots as such.</p>
+<pre class="codeinput">clear; clc; close <span class="string">all</span>;
+</pre>
+<h2 id="2">1. Equipment and conditions</h2>
+<pre class="codeinput">headphones  = <span class="string">'Sony WH-1000XM4, wired (3.5 mm)'</span>;
+hp_response = <span class="string">'Rated 4 Hz - 40 kHz wired (sony.com spec); measured curve has extra bass and a 5-6 kHz peak (soundguys.com)'</span>;
+room        = <span class="string">'Quiet bedroom, ~35 dBA (not measured)'</span>;
+volume_note = <span class="string">'Laptop volume fixed at about 25 %'</span>;
+fprintf(<span class="string">'Headphones : %s\nResponse   : %s\nRoom       : %s\nVolume     : %s\n'</span>, <span class="keyword">...</span>
+        headphones, hp_response, room, volume_note);
+</pre>
+<pre class="codeoutput">Headphones : Sony WH-1000XM4, wired (3.5 mm)
+Response   : Rated 4 Hz - 40 kHz wired (sony.com spec); measured curve has extra bass and a 5-6 kHz peak (soundguys.com)
+Room       : Quiet bedroom, ~35 dBA (not measured)
+Volume     : Laptop volume fixed at about 25 %
+</pre>
+<h2 id="3">2. Method</h2>
+<p>Pure tones (1 s, random phase, 10 ms ramps). Bekesy tracking: heard -&gt; next tone 5 dB quieter, not heard -&gt; 5 dB louder; threshold = mean of the last 4 of 6 reversals. 7 frequencies (250 Hz - 12 kHz), measured once because of time limits, random order, 10 % silent catch trials. Level in dB re full scale (relative, not SPL).</p>
+<h2 id="4">3. Load the data</h2>
+<pre class="codeinput">here = fileparts(mfilename(<span class="string">'fullpath'</span>));
+dataFile = fullfile(here, <span class="string">'hearing_results.mat'</span>);
+tag = <span class="string">''</span>;
+<span class="keyword">if</span> ~exist(dataFile, <span class="string">'file'</span>)
+    dataFile = fullfile(here, <span class="string">'sample_results_simulated.mat'</span>);
+    <span class="keyword">if</span> ~exist(dataFile, <span class="string">'file'</span>), make_sample_data; <span class="keyword">end</span>
+    tag = <span class="string">' (SIMULATED)'</span>;
+<span class="keyword">end</span>
+S = load(dataFile);  res = S.res;
+
+f    = res.freqs;                <span class="comment">% Hz</span>
+thr  = res.thr;                  <span class="comment">% threshold of each run (dBFS)</span>
+mthr = res.meanThr;              <span class="comment">% mean over runs</span>
+nRun = size(thr, 2);
+
+fprintf(<span class="string">'\n  Freq(Hz)  '</span>);  fprintf(<span class="string">'run%d  '</span>, 1:nRun);  fprintf(<span class="string">'mean (dBFS)\n'</span>);
+<span class="keyword">for</span> i = 1:numel(f)
+    fprintf(<span class="string">'  %7d  '</span>, f(i));  fprintf(<span class="string">'%6.1f'</span>, thr(i,:));  fprintf(<span class="string">'  %6.1f\n'</span>, mthr(i));
+<span class="keyword">end</span>
+</pre>
+<pre class="codeoutput">
+  Freq(Hz)  run1  mean (dBFS)
+      250   -33.8   -33.8
+      500   -45.0   -45.0
+     1000   -56.2   -56.2
+     2000   -55.0   -55.0
+     4000   -70.0   -70.0
+     8000   -67.5   -67.5
+    12000   -53.8   -53.8
+</pre>
+<h2 id="5">4. Threshold of hearing vs frequency</h2>
+<p>y axis reversed like an audiogram: higher on the plot = more sensitive.</p>
+<pre class="codeinput">figure(<span class="string">'Position'</span>, [100 100 720 450]);
+semilogx(f, thr, <span class="string">'.'</span>, <span class="string">'MarkerSize'</span>, 14); hold <span class="string">on</span>
+semilogx(f, mthr, <span class="string">'k-o'</span>, <span class="string">'LineWidth'</span>, 2, <span class="string">'MarkerFaceColor'</span>, <span class="string">'k'</span>);
+set(gca, <span class="string">'YDir'</span>, <span class="string">'reverse'</span>, <span class="string">'XTick'</span>, [125 250 500 1000 2000 4000 8000 16000], <span class="keyword">...</span>
+    <span class="string">'XTickLabel'</span>, {<span class="string">'125'</span>,<span class="string">'250'</span>,<span class="string">'500'</span>,<span class="string">'1k'</span>,<span class="string">'2k'</span>,<span class="string">'4k'</span>,<span class="string">'8k'</span>,<span class="string">'16k'</span>});
+grid <span class="string">on</span>; xlim([100 20000]);
+xlabel(<span class="string">'Frequency (Hz, log scale)'</span>); ylabel(<span class="string">'Threshold (dB re full scale)'</span>);
+title([<span class="string">'Hearing threshold vs frequency'</span> tag]);
+legend([compose(<span class="string">'run %d'</span>, 1:nRun), {<span class="string">'mean'</span>}], <span class="string">'Location'</span>, <span class="string">'south'</span>);
+</pre>
+<img vspace="5" hspace="5" src="P11_report_01.png" alt=""> <h2 id="6">5. Where does sensitivity drop significantly?</h2>
+<p>"Significant" = threshold 10 dB above the best (lowest) one. The crossing is found with find() and interpolated on the log-frequency axis.</p>
+<pre class="codeinput">[best, kb] = min(mthr);
+lim = best + 10;
+lf  = log10(f);
+
+i = find(mthr(1:kb) &gt; lim, 1, <span class="string">'last'</span>);            <span class="comment">% low side of the peak</span>
+<span class="keyword">if</span> isempty(i), fLow = NaN;
+<span class="keyword">else</span>, fLow = 10^interp1(mthr([i i+1]), lf([i i+1]), lim); <span class="keyword">end</span>
+
+j = kb - 1 + find(mthr(kb:end) &gt; lim, 1, <span class="string">'first'</span>); <span class="comment">% high side of the peak</span>
+<span class="keyword">if</span> isempty(j) || j &lt;= kb, fHigh = NaN;
+<span class="keyword">else</span>, fHigh = 10^interp1(mthr([j-1 j]), lf([j-1 j]), lim); <span class="keyword">end</span>
+
+fprintf(<span class="string">'\nBest frequency: %g Hz (%.1f dBFS)\n'</span>, f(kb), best);
+fprintf(<span class="string">'Sensitivity drops by 10 dB below about %.0f Hz and above about %.0f Hz\n'</span>, fLow, fHigh);
+<span class="keyword">if</span> ~isnan(fLow),  xline(fLow,  <span class="string">'r--'</span>); <span class="keyword">end</span>         <span class="comment">% mark on the plot</span>
+<span class="keyword">if</span> ~isnan(fHigh), xline(fHigh, <span class="string">'r--'</span>); <span class="keyword">end</span>         <span class="comment">% (NaN = edge not in tested range)</span>
+</pre>
+<pre class="codeoutput">
+Best frequency: 4000 Hz (-70.0 dBFS)
+Sensitivity drops by 10 dB below about 2520 Hz and above about 9980 Hz
+</pre>
+<img vspace="5" hspace="5" src="P11_report_02.png" alt=""> <h2 id="7">6. Reliability</h2>
+<pre class="codeinput">
+<span class="keyword">if</span> nRun &gt; 1
+    spread = max(thr, [], 2) - min(thr, [], 2);
+    fprintf(<span class="string">'Mean spread between runs: %.1f dB\n'</span>, mean(spread, <span class="string">'omitnan'</span>));
+<span class="keyword">end</span>
+fprintf(<span class="string">'False alarms on silent trials: %d of %d\n'</span>, res.nFA, res.nCatch);
+</pre>
+<pre class="codeoutput">False alarms on silent trials: 1 of 16
+</pre>
+<h2 id="8">7. Discussion</h2>
+<div>
+<ul>
+<li>The curve is ear + headphone + room together. The WH-1000XM4 has extra bass and a peak around 5-6 kHz, so thresholds there may look better than the ear alone; roll-off at high frequency may look worse.</li>
+<li>Room noise masks quiet low-frequency tones and raises those thresholds.</li>
+<li>dBFS is relative: only the shape of the curve is meaningful.</li>
+<li>Bekesy tracking removes the up/down bias; catch trials check for guessing.</li>
+</ul>
+</div>
+<h2 id="9">8. Conclusions</h2>
+<div>
+<ul>
+<li>Threshold vs log(f) was measured at 7 frequencies from 250 Hz to 12 kHz.</li>
+<li>Typical shape: most sensitive around 2-4 kHz, rising at both ends, steeper at high frequency. The numbers printed in Section 5 give my 10 dB edge frequencies.</li>
+<li>Like H(e^{jw}) of a filter, this curve shows how the ear + headphone system treats each sinusoid, measured one frequency at a time.</li>
+</ul>
+</div>
+<p class="footer">
+<br>
+<a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2025b</a>
+<br>
+</p>
+</div>
+<!--
+##### SOURCE BEGIN #####
+%% Lab P-11: Frequency Response REPLACE_WITH_DASH_DASH Hearing Test
+% ECE 5530 Digital Signal Processing | Project 5 (Group #5)
+% Name: Yewon Kim      Group members: Edward, Rachel, Sydney
+% Date: 12.10.2026
+%
+% Task: test my hearing and present the result as threshold vs log(f).
+% Files: hear_sinus.m (plays a tone, asks "heard it?"), run_hearing_test.m
+% (the test), virtual_listener.m + make_sample_data.m (simulated data only).
+%
+% How to use: run  res = run_hearing_test('real');  (saves hearing_results.mat),
+% then Publish this file. Without hearing_results.mat the report uses
+% SIMULATED sample data and labels the plots as such.
+
+clear; clc; close all;
+
+%% 1. Equipment and conditions
+headphones  = 'Sony WH-1000XM4, wired (3.5 mm)';
+hp_response = 'Rated 4 Hz - 40 kHz wired (sony.com spec); measured curve has extra bass and a 5-6 kHz peak (soundguys.com)';
+room        = 'Quiet bedroom, ~35 dBA (not measured)';
+volume_note = 'Laptop volume fixed at about 25 %';
+fprintf('Headphones : %s\nResponse   : %s\nRoom       : %s\nVolume     : %s\n', ...
+        headphones, hp_response, room, volume_note);
+
+%% 2. Method
+% Pure tones (1 s, random phase, 10 ms ramps). Bekesy tracking: heard -> next
+% tone 5 dB quieter, not heard -> 5 dB louder; threshold = mean of the last 4
+% of 6 reversals. 7 frequencies (250 Hz - 12 kHz), measured once because of
+% time limits, random order, 10 % silent catch trials. Level in dB re full
+% scale (relative, not SPL).
+
+%% 3. Load the data
+here = fileparts(mfilename('fullpath'));
+dataFile = fullfile(here, 'hearing_results.mat');
+tag = '';
+if ~exist(dataFile, 'file')
+    dataFile = fullfile(here, 'sample_results_simulated.mat');
+    if ~exist(dataFile, 'file'), make_sample_data; end
+    tag = ' (SIMULATED)';
+end
+S = load(dataFile);  res = S.res;
+
+f    = res.freqs;                % Hz
+thr  = res.thr;                  % threshold of each run (dBFS)
+mthr = res.meanThr;              % mean over runs
+nRun = size(thr, 2);
+
+fprintf('\n  Freq(Hz)  ');  fprintf('run%d  ', 1:nRun);  fprintf('mean (dBFS)\n');
+for i = 1:numel(f)
+    fprintf('  %7d  ', f(i));  fprintf('%6.1f', thr(i,:));  fprintf('  %6.1f\n', mthr(i));
+end
+
+%% 4. Threshold of hearing vs frequency
+% y axis reversed like an audiogram: higher on the plot = more sensitive.
+figure('Position', [100 100 720 450]);
+semilogx(f, thr, '.', 'MarkerSize', 14); hold on
+semilogx(f, mthr, 'k-o', 'LineWidth', 2, 'MarkerFaceColor', 'k');
+set(gca, 'YDir', 'reverse', 'XTick', [125 250 500 1000 2000 4000 8000 16000], ...
+    'XTickLabel', {'125','250','500','1k','2k','4k','8k','16k'});
+grid on; xlim([100 20000]);
+xlabel('Frequency (Hz, log scale)'); ylabel('Threshold (dB re full scale)');
+title(['Hearing threshold vs frequency' tag]);
+legend([compose('run %d', 1:nRun), {'mean'}], 'Location', 'south');
+
+%% 5. Where does sensitivity drop significantly?
+% "Significant" = threshold 10 dB above the best (lowest) one. The crossing
+% is found with find() and interpolated on the log-frequency axis.
+[best, kb] = min(mthr);
+lim = best + 10;
+lf  = log10(f);
+
+i = find(mthr(1:kb) > lim, 1, 'last');            % low side of the peak
+if isempty(i), fLow = NaN;
+else, fLow = 10^interp1(mthr([i i+1]), lf([i i+1]), lim); end
+
+j = kb - 1 + find(mthr(kb:end) > lim, 1, 'first'); % high side of the peak
+if isempty(j) || j <= kb, fHigh = NaN;
+else, fHigh = 10^interp1(mthr([j-1 j]), lf([j-1 j]), lim); end
+
+fprintf('\nBest frequency: %g Hz (%.1f dBFS)\n', f(kb), best);
+fprintf('Sensitivity drops by 10 dB below about %.0f Hz and above about %.0f Hz\n', fLow, fHigh);
+if ~isnan(fLow),  xline(fLow,  'rREPLACE_WITH_DASH_DASH'); end         % mark on the plot
+if ~isnan(fHigh), xline(fHigh, 'rREPLACE_WITH_DASH_DASH'); end         % (NaN = edge not in tested range)
+
+%% 6. Reliability
+if nRun > 1
+    spread = max(thr, [], 2) - min(thr, [], 2);
+    fprintf('Mean spread between runs: %.1f dB\n', mean(spread, 'omitnan'));
+end
+fprintf('False alarms on silent trials: %d of %d\n', res.nFA, res.nCatch);
+
+%% 7. Discussion
+% * The curve is ear + headphone + room together. The WH-1000XM4 has extra
+%   bass and a peak around 5-6 kHz, so thresholds there may look better than
+%   the ear alone; roll-off at high frequency may look worse.
+% * Room noise masks quiet low-frequency tones and raises those thresholds.
+% * dBFS is relative: only the shape of the curve is meaningful.
+% * Bekesy tracking removes the up/down bias; catch trials check for guessing.
+
+%% 8. Conclusions
+% * Threshold vs log(f) was measured at 7 frequencies from 250 Hz to 12 kHz.
+% * Typical shape: most sensitive around 2-4 kHz, rising at both ends,
+%   steeper at high frequency. The numbers printed in Section 5 give my
+%   10 dB edge frequencies.
+% * Like H(e^{jw}) of a filter, this curve shows how the ear + headphone
+%   system treats each sinusoid, measured one frequency at a time.
+
+##### SOURCE END #####
+-->
+</body>
+</html>
